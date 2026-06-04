@@ -1,0 +1,243 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: #0d1b4b;
+}
+body {
+  background-color: #0d1b4b;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+/* Dot grid background - fixed so it stays behind everything */
+.dots {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(
+    circle,
+    rgba(200, 215, 255, 0.25) 1.5px,
+    transparent 1.5px
+  );
+  background-size: 35px 35px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Main scrollable layout wrapper ─── */
+#page-content {
+  position: relative;
+  z-index: 2;
+  padding: 20px;
+  max-width: 1200px;
+  /* leave right side room for spiderman on large screens */
+  padding-right: 160px;
+}
+
+/* ─── Top header row: profile pic + name/tagline ─── */
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.top-left {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+#profile-img {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: 2px solid #00ff99;
+  object-fit: cover;
+}
+
+/* ─── Name + tagline stacked ─── */
+.name-tag-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.name-wrapper {
+  display: flex;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: bold;
+  z-index: 1000;
+}
+
+#typed-name {
+  color: #00ff66;
+  text-shadow: 0 0 8px #00ff66;
+}
+
+.cursor {
+  display: inline-block;
+  width: 15px;
+  height: 1em;
+  background-color: #00ff66;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+
+.tagline {
+  display: flex;
+  align-items: center;
+  font-family: 'Courier New', monospace;
+  font-size: clamp(1.2rem, 3.5vw, 2.1rem);
+  color: #00ff66;
+  text-shadow: 0 0 6px #00ff66;
+  z-index: 1000;
+}
+
+#cursor2 {
+  display: inline-block;
+  width: 15px;
+  height: 1em;
+  background-color: #00ff66;
+  margin-left: 3px;
+  vertical-align: middle;
+}
+
+/* ─── Skill Bubbles ─── */
+.bubbles-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.bubble {
+  font-family: 'Courier New', monospace;
+  font-size: clamp(0.75rem, 2vw, 0.95rem);
+  color: #00ff66;
+  border: 1.5px solid #00ff66;
+  border-radius: 999px;
+  padding: 6px 18px;
+  text-shadow: 0 0 6px #00ff66;
+  box-shadow: 0 0 8px rgba(0, 255, 102, 0.25), inset 0 0 8px rgba(0, 255, 102, 0.05);
+  background: rgba(0, 255, 102, 0.05);
+  letter-spacing: 0.05em;
+  transition: box-shadow 0.2s, background 0.2s;
+  cursor: default;
+  user-select: none;
+}
+
+.bubble:hover {
+  background: rgba(0, 255, 102, 0.12);
+  box-shadow: 0 0 16px rgba(0, 255, 102, 0.5), inset 0 0 10px rgba(0, 255, 102, 0.1);
+}
+
+/* ─── Terminal ─── */
+#terminal {
+  margin-top: 50px;
+  width: 100%;
+  max-width: 600px;
+  height: 400px;
+  background: #000;
+  color: #00ff00;
+  padding: 15px;
+  font-family: monospace;
+  cursor: default;
+  overflow-y: auto;
+}
+
+.prompt {
+  color: #00ff00;
+  font-weight: bold;
+}
+
+.input-line {
+  display: flex;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  background: #000;
+}
+
+#terminal-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #00ff00;
+  font-family: monospace;
+  font-size: 1em;
+  flex: 1;
+  caret-color: #00ff00;
+  cursor: default;
+}
+
+/* ─── Extra content below terminal ─── */
+.content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+}
+
+/* ─── Spiderman (do not touch) ─── */
+#web-canvas {
+  pointer-events: none;
+}
+
+#spiderman-img {
+  filter: drop-shadow(0 10px 30px rgba(232, 33, 46, 0.4));
+}
+
+/* ─── Live2D canvas (do not touch) ─── */
+#live2d-canvas {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 400px;
+  height: 600px;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ─── Responsive breakpoints ─── */
+@media (max-width: 768px) {
+  #page-content {
+    padding: 16px;
+    padding-right: 16px;
+  }
+
+  .header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  #terminal {
+    max-width: 100%;
+    height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .name-wrapper {
+    font-size: 1.6rem;
+  }
+  .tagline {
+    font-size: 1.1rem;
+  }
+  #terminal {
+    height: 300px;
+  }
+}
