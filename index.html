@@ -46,14 +46,29 @@
       <span class="bubble">Gamer</span>
     </div>
 
+    <!-- Terminal toggle button -->
+<button id="terminal-btn" onclick="toggleTerminal()">Terminal</button>
+
+<!-- Terminal: hidden by default -->
+<div id="terminal-wrapper">
+  <div id="terminal">
+    <div id="output"></div>
+    <div class="input-line">
+      <span class="prompt">blaze@kali:~$</span>
+      <input id="terminal-input">
+    </div>
+  </div>
+</div>
+
     <!-- Terminal: 50px below tagline -->
-    <div id="terminal">
+    <!-- <div id="terminal">
       <div id="output"></div>
       <div class="input-line">
         <span class="prompt">blaze@kali:~$</span>
         <input id="terminal-input">
       </div>
-    </div>
+    </div> -->
+
 
     <!-- Extra content below terminal -->
     <div class="content"></div>

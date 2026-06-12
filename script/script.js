@@ -188,3 +188,19 @@ terminalInput.addEventListener("keydown", (e) => {
   // Keep cursor ready for next command
   terminalInput.focus();
 });
+
+function toggleTerminal() {
+  const wrapper = document.getElementById('terminal-wrapper');
+  const isHidden = wrapper.style.display === '' || wrapper.style.display === 'none';
+  wrapper.style.display = isHidden ? 'block' : 'none';
+
+  if (isHidden) {
+    // Auto-run help command
+    setTimeout(() => {
+      const helpOutput = commands['help'];
+      output.innerHTML += `<div><span class="prompt">blaze@kali:~$</span> help</div>`;
+      output.innerHTML += `<div>${helpOutput.replace(/\n/g, '<br>')}</div>`;
+      terminalInput.focus();
+    }, 100);
+  }
+}
